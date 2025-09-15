@@ -1,0 +1,249 @@
+# =========================================================
+# 💬 ConquestPearls - adminMessages.yml
+# Admin-facing messages for command usage, errors, and results.
+# Fully MiniMessage-compatible with hover, click, sounds, particles, effects.
+# =========================================================
+
+# =========================================================
+# 📘 Message Format Reference
+# ---------------------------------------------------------
+# text:         [MiniMessage lines shown in chat]
+# hover:        Text to show when hovered (MiniMessage-supported)
+# click:        Command or URL to run/suggest when clicked
+# clickType:    RUN_COMMAND | SUGGEST_COMMAND | OPEN_URL | NONE
+# components:   [Additional clickable lines/buttons]
+# prefix:       true/false — whether to prepend global chat prefix
+# sound:        {type, volume, pitch}
+# particles:    [{type, count, offset: [x, y, z], speed}]
+# actionbar:    {text, duration}
+# bossbar:      {text, color, overlay, progress, time}
+# effects:      [{type, duration, amplifier}]
+# title:        {text, subtitle, timings: {fadeIn, stay, fadeOut}}
+# =========================================================
+
+messages:
+
+  # 🚫 NO PERMISSION
+  no-permission:
+    text: ["<red>You don't have permission to use this admin command."]
+    hover: "<gray>Missing admin-level permission node."
+    click: ""
+    clickType: "NONE"
+    components: []
+    prefix: true
+    sound: { type: BLOCK_NOTE_BLOCK_BASS, volume: 1.0, pitch: 1.0 }
+    particles: [{ type: SMOKE_NORMAL, count: 4, offset: [0.1, 0.3, 0.1], speed: 0.01 }]
+    effects: [{ type: SLOW, amplifier: 0, duration: 100 }]
+    bossbar: { text: "<red>Missing Admin Permission", color: "RED", overlay: "PROGRESS", time: 60, progress: 1.0 }
+    actionbar: { text: "<red>Permission denied.", duration: 60 }
+    title:
+      text: "<red><bold>Permission Denied</bold></red>"
+      subtitle: "<gray>You don’t have access to this command."
+      timings: { fadeIn: 10, stay: 40, fadeOut: 20 }
+
+  # ❓ UNKNOWN ADMIN SUBCOMMAND
+  unknown-admin-command:
+    text: ["<red>Unknown admin command. Try <yellow>/pearls admin help</yellow>."]
+    hover: "<gray>This admin subcommand wasn’t recognized."
+    click: "/pearls admin help"
+    clickType: "SUGGEST_COMMAND"
+    components: []
+    prefix: true
+    sound: { type: ENTITY_VILLAGER_NO, volume: 1.0, pitch: 1.0 }
+    particles: [{ type: SMOKE_LARGE, count: 5, offset: [0.2, 0.4, 0.2], speed: 0.01 }]
+    effects: []
+    bossbar: { text: "<red>Unknown Subcommand", color: "RED", overlay: "PROGRESS", time: 60, progress: 1.0 }
+    actionbar: { text: "<gray>Unknown admin command.", duration: 60 }
+    title:
+      text: "<red><bold>Unknown Command</bold></red>"
+      subtitle: "<gray>Try /pearls admin help"
+      timings: { fadeIn: 10, stay: 40, fadeOut: 20 }
+
+  # 🔄 CONFIG RELOAD SUCCESS
+  config-reloaded:
+    text: ["<green>ConquestPearls configuration reloaded."]
+    hover: "<gray>All config files refreshed successfully."
+    click: ""
+    clickType: "NONE"
+    components: []
+    prefix: true
+    sound: { type: ENTITY_EXPERIENCE_ORB_PICKUP, volume: 1.0, pitch: 1.2 }
+    particles: [{ type: FIREWORKS_SPARK, count: 6, offset: [0.2, 0.4, 0.2], speed: 0.02 }]
+    effects: [{ type: GLOWING, amplifier: 0, duration: 80 }]
+    bossbar: { text: "<green>✔ Config Reloaded", color: "GREEN", overlay: "PROGRESS", time: 60, progress: 1.0 }
+    actionbar: { text: "<yellow>Configs updated.", duration: 60 }
+    title:
+      text: "<green><bold>Reload Successful</bold></green>"
+      subtitle: "<gray>Configuration files refreshed!"
+      timings: { fadeIn: 10, stay: 40, fadeOut: 20 }
+
+  # 🛠️ ADMIN HELP (PAGINATED)
+  admin-help:
+    text:
+      - ""
+      - "<gray><bold>🛠 ConquestPearls Admin Help</bold>"
+      - ""
+    hover: "<gray>Click any command to autofill it.</gray>"
+    click: ""
+    clickType: "NONE"
+    components:
+      - text: " <white>/pearls admin help <gray>- View this menu"
+        hover: "<gray>Show admin help menu</gray>"
+        click: "/pearls admin help"
+        clickType: "SUGGEST_COMMAND"
+        permission: "conquestpearls.admin.help"
+
+      - text: " <white>/pearls admin reload <gray>- Reload plugin configs"
+        hover: "<gray>Reload all configuration files</gray>"
+        click: "/pearls admin reload"
+        clickType: "SUGGEST_COMMAND"
+        permission: "conquestpearls.admin.reload"
+
+      - text: " <white>/pearls admin give <yellow><player> <amount> [type]</yellow> <gray>- Give pearls"
+        hover: "<gray>Give vanilla or custom pearls to a player</gray>"
+        click: "/pearls admin give "
+        clickType: "SUGGEST_COMMAND"
+        permission: "conquestpearls.admin.give"
+
+    prefix: true
+    sound: { type: UI_BUTTON_CLICK, volume: 1.0, pitch: 1.1 }
+    particles: [{ type: CRIT_MAGIC, count: 5, offset: [0.2, 0.3, 0.2], speed: 0.02 }]
+    effects: [{ type: NIGHT_VISION, amplifier: 0, duration: 60 }]
+    bossbar: { text: "<green>Admin Help Page", color: "GREEN", overlay: "PROGRESS", time: 60, progress: 1.0 }
+    actionbar: { text: "<gray>You're viewing admin commands.", duration: 60 }
+    title:
+      text: "<gold><bold>Pearls Admin</bold></gold>"
+      subtitle: "<gray>View admin tools and commands."
+      timings: { fadeIn: 10, stay: 40, fadeOut: 20 }
+
+  # 💡 USAGE HINT WHEN MISSING ARGUMENT
+  admin-usage-hint:
+    text: ["<gray>Try <yellow>/pearls admin help</yellow> to see valid admin commands."]
+    hover: "<gray>Lists available tools like reload, give, etc."
+    click: "/pearls admin help"
+    clickType: "SUGGEST_COMMAND"
+    components:
+      - text: "<aqua>[View Admin Help]</aqua>"
+        hover: "<gray>Click to suggest the help command"
+        click: "/pearls admin help"
+        clickType: "SUGGEST_COMMAND"
+    prefix: true
+    sound: { type: UI_BUTTON_CLICK, volume: 1.0, pitch: 1.0 }
+    particles: [{ type: ENCHANTMENT_TABLE, count: 4, offset: [0.2, 0.4, 0.2], speed: 0.01 }]
+    effects: []
+    bossbar: { text: "<yellow>Admin Help Suggested", color: "YELLOW", overlay: "PROGRESS", time: 60, progress: 0.5 }
+    actionbar: { text: "<gray>Use /pearls admin help.", duration: 60 }
+    title:
+      text: "<gold><bold>Pearls Admin</bold></gold>"
+      subtitle: "<gray>Use /pearls admin help to get started."
+      timings: { fadeIn: 10, stay: 40, fadeOut: 20 }
+
+  # =============================
+  # 🎁 GIVE COMMAND MESSAGES
+  # =============================
+
+  give-usage:
+    text: ["<yellow>Usage:</yellow> <white>/pearls admin give <player> <amount> [type]</white>"]
+    hover: "<gray>Type is optional (defaults to vanilla). Example: /pearls admin give Steve 16"
+    click: "/pearls admin give "
+    clickType: "SUGGEST_COMMAND"
+    components: []
+    prefix: true
+    sound: { type: UI_BUTTON_CLICK, volume: 1.0, pitch: 1.0 }
+    particles: []
+    effects: []
+    bossbar: { text: "<yellow>Give Usage", color: "YELLOW", overlay: "PROGRESS", time: 60, progress: 0.5 }
+    actionbar: { text: "<gray>Provide player and amount.", duration: 60 }
+
+  give-success-self:
+    text: ["<green>Gave yourself <yellow><amount></yellow> <white><type></white> pearl(s)."]
+    hover: "<gray>Pearls added to your inventory."
+    click: ""
+    clickType: "NONE"
+    components: []
+    prefix: true
+    sound: { type: ENTITY_EXPERIENCE_ORB_PICKUP, volume: 1.0, pitch: 1.2 }
+    particles: []
+    effects: []
+    bossbar: { text: "<green>✔ Pearls Granted", color: "GREEN", overlay: "PROGRESS", time: 60, progress: 1.0 }
+    actionbar: { text: "<gray>Granted <amount> <type> pearl(s).", duration: 60 }
+
+  give-success-sender:
+    text: ["<green>Gave <yellow><amount></yellow> <white><type></white> pearl(s) to <aqua><player></aqua>."]
+    hover: "<gray>Delivery successful."
+    click: ""
+    clickType: "NONE"
+    components: []
+    prefix: true
+    sound: { type: ENTITY_EXPERIENCE_ORB_PICKUP, volume: 1.0, pitch: 1.2 }
+    particles: []
+    effects: []
+    bossbar: { text: "<green>✔ Pearls Granted", color: "GREEN", overlay: "PROGRESS", time: 60, progress: 1.0 }
+    actionbar: { text: "<gray>Gave <amount> to <player>.", duration: 60 }
+
+  give-success-receiver:
+    text: ["<green>You received <yellow><amount></yellow> <white><type></white> pearl(s) from <aqua><sender></aqua>."]
+    hover: "<gray>Admin gift received."
+    click: ""
+    clickType: "NONE"
+    components: []
+    prefix: true
+    sound: { type: ENTITY_ITEM_PICKUP, volume: 1.0, pitch: 1.1 }
+    particles: []
+    effects: []
+    bossbar: { text: "<green>Pearls Received", color: "GREEN", overlay: "PROGRESS", time: 60, progress: 0.9 }
+    actionbar: { text: "<gray>Pearls received.", duration: 60 }
+
+  give-failed-offline:
+    text: ["<red>Player <aqua><player></aqua> is offline or not found."]
+    hover: "<gray>Make sure the player is online (or support offline delivery)."
+    click: ""
+    clickType: "NONE"
+    components: []
+    prefix: true
+    sound: { type: ENTITY_VILLAGER_NO, volume: 1.0, pitch: 1.0 }
+    particles: []
+    effects: []
+    bossbar: { text: "<red>Player Not Found", color: "RED", overlay: "PROGRESS", time: 60, progress: 1.0 }
+    actionbar: { text: "<gray>Target player unavailable.", duration: 60 }
+
+  give-failed-amount:
+    text: ["<red>Invalid amount: <yellow><amount></yellow>. Enter a positive integer."]
+    hover: "<gray>Example: /pearls admin give Steve 16"
+    click: "/pearls admin give "
+    clickType: "SUGGEST_COMMAND"
+    components: []
+    prefix: true
+    sound: { type: BLOCK_NOTE_BLOCK_BASS, volume: 1.0, pitch: 0.9 }
+    particles: []
+    effects: []
+    bossbar: { text: "<red>Invalid Amount", color: "RED", overlay: "PROGRESS", time: 60, progress: 1.0 }
+    actionbar: { text: "<gray>Amount must be a positive number.", duration: 60 }
+
+  give-failed-inventory:
+    text: ["<red><aqua><player></aqua>'s inventory is full. Could not deliver pearls."]
+    hover: "<gray>Ask the player to clear space and try again."
+    click: ""
+    clickType: "NONE"
+    components: []
+    prefix: true
+    sound: { type: ENTITY_VILLAGER_NO, volume: 1.0, pitch: 1.0 }
+    particles: []
+    effects: []
+    bossbar: { text: "<red>Delivery Failed", color: "RED", overlay: "PROGRESS", time: 60, progress: 0.9 }
+    actionbar: { text: "<gray>No free slots in inventory.", duration: 60 }
+
+  give-failed-type:
+    text: ["<red>Unknown pearl type: <yellow><type></yellow>."]
+    hover: "<gray>Leave type empty for vanilla. Custom types will be listed in /pearls types."
+    click: "/pearls types"
+    clickType: "SUGGEST_COMMAND"
+    components: []
+    prefix: true
+    sound: { type: ENTITY_VILLAGER_NO, volume: 1.0, pitch: 1.0 }
+    particles: []
+    effects: []
+    bossbar: { text: "<red>Unknown Type", color: "RED", overlay: "PROGRESS", time: 60, progress: 0.9 }
+    actionbar: { text: "<gray>Invalid pearl type.", duration: 60 }
+
+# End of file

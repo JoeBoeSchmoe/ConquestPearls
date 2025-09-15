@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="634cd814-e4a9-4ec4-a0f0-5c3d2e50ae57" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/jarRepositories.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/conquestpearls.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/conquestPearls/conquestPearls/ConquestPearls.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/conquestPearls/conquestPearls/commandHandler/AutoTabManager.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/conquestPearls/conquestPearls/commandHandler/CommandManager.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/conquestPearls/conquestPearls/commandHandler/permissionHandler/PermissionManager.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/conquestPearls/conquestPearls/commandHandler/permissionHandler/PermissionModels.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/conquestPearls/conquestPearls/commandHandler/subcommandHandler/AdminCommands.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/conquestPearls/conquestPearls/commandHandler/subcommandHandler/UserCommands.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/conquestPearls/conquestPearls/configurationHandler/ConfigurationManager.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/conquestPearls/conquestPearls/configurationHandler/configurationFiles/AdminMessagesFile.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/conquestPearls/conquestPearls/configurationHandler/configurationFiles/ConfigFile.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/conquestPearls/conquestPearls/configurationHandler/configurationFiles/UserMessagesFile.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/conquestPearls/conquestPearls/configurationHandler/integrationFiles/PlaceHolderAPIManager.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/conquestPearls/conquestPearls/configurationHandler/integrationFiles/VaultManager.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/conquestPearls/conquestPearls/cooldownHandler/CommandCooldownManager.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/conquestPearls/conquestPearls/cooldownHandler/GUICooldownManager.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/conquestPearls/conquestPearls/cooldownHandler/InteractionCooldownManager.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/conquestPearls/conquestPearls/responseHandler/ComponentSerializerManager.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/conquestPearls/conquestPearls/responseHandler/MessageResponseManager.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/conquestPearls/conquestPearls/responseHandler/effectHandler/ActionBarResponseManager.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/conquestPearls/conquestPearls/responseHandler/effectHandler/BossBarResponseManager.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/conquestPearls/conquestPearls/responseHandler/effectHandler/EffectResponseManager.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/conquestPearls/conquestPearls/responseHandler/effectHandler/ParticleResponseManager.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/conquestPearls/conquestPearls/responseHandler/effectHandler/SoundCompatModel.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/conquestPearls/conquestPearls/responseHandler/effectHandler/SoundResponseManager.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/conquestPearls/conquestPearls/responseHandler/effectHandler/TitleResponseManager.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/conquestPearls/conquestPearls/responseHandler/messageModels/AdminMessageModels.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/conquestPearls/conquestPearls/responseHandler/messageModels/UserMessageModels.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/config.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/messagesConfiguration/adminMessages.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/messagesConfiguration/userMessages.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/plugin.yml" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/../.." />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 7
+}</component>
+  <component name="ProjectId" id="32iC7PlGgDaPxoA9fetufDiQI1Q" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/josep/OneDrive/Desktop/ConquestPearls/ConquestPearls/projectCode/ConquestPearls/src/main/resources&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\josep\OneDrive\Desktop\ConquestPearls\ConquestPearls\projectCode\ConquestPearls\src\main\resources" />
+      <recent name="C:\Users\josep\OneDrive\Desktop\ConquestPearls\ConquestPearls\projectCode\ConquestPearls\src\main\java\org\conquestpearls\conquestPearls" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-fbdcb00ec9e3-intellij.indexing.shared.core-IU-251.26927.53" />
+        <option value="bundled-js-predefined-d6986cc7102b-09060db00ec0-JavaScript-IU-251.26927.53" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="634cd814-e4a9-4ec4-a0f0-5c3d2e50ae57" name="Changes" comment="" />
+      <created>1757893837723</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1757893837723</updated>
+      <workItem from="1757893838823" duration="3493000" />
+      <workItem from="1757898989447" duration="112000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>

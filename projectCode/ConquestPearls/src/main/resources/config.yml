@@ -1,0 +1,31 @@
+# ===================================================
+# 🪄 Vanilla Pearls (ONLY)
+# Settings here affect ONLY pearls NOT created by this plugin.
+# Custom pearl types (with their own stats) will be defined separately later.
+# ===================================================
+vanilla-pearls:
+  enabled: true                # If false, plugin won't alter vanilla pearl behavior at all.
+
+  # Stack size (0 or 16 = leave vanilla).
+  override-stack-size: 16
+
+  # Global cooldown between pearl throws (milliseconds).
+  throw-cooldown-ms: 3000
+
+  # Whether to display the vanilla cooldown bar (slot graying out).
+  # true = players see the gray item cooldown; false = plugin enforces silently.
+  display-cooldown: true
+
+  # Teleport damage control (vanilla is 5.0 = 2.5 hearts).
+  apply-teleport-damage: true
+  teleport-damage-amount: 5.0
+
+  # Endermite behavior for vanilla pearls.
+  spawn-endermites: false
+  endermite-spawn-chance: 0.05
+
+  # Logging for admins/devs.
+  logging:
+    throws: true
+    cancels: true
+    teleports: true

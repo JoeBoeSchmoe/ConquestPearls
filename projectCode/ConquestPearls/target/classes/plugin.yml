@@ -1,0 +1,71 @@
+# ===================================================
+# 🏰 ConquestPearls - plugin.yml
+# Metadata, command routing, and permission control.
+# Required by Paper/Bukkit for loading the plugin.
+# ===================================================
+
+name: ConquestPearls
+version: 1.0.0-SNAPSHOT
+main: org.conquestpearls.conquestPearls.ConquestPearls
+api-version: 1.21
+author: Conquest Coder
+description: >
+  A modern pearl management plugin with Vault & PlaceholderAPI integration
+  for Conquest servers.
+
+# Optional Dependencies
+softdepend:
+  - PlaceholderAPI
+  - Vault
+
+# ===================================================
+# 🧭 Commands
+# Commands will be handled in CommandManager or dedicated classes.
+# ===================================================
+commands:
+  conquestpearls:
+    description: Root command for all ConquestPearls features.
+    usage: /<command>
+    aliases: [pearls, cpearls]
+    permission: conquestpearls.user.basecommand
+
+# ===================================================
+# 🔐 Permissions
+# Basic structure to expand later as mechanics grow.
+# ===================================================
+permissions:
+  conquestpearls.user.basecommand:
+    description: Access to /pearls and its subcommands.
+    default: true
+
+  conquestpearls.user.help:
+    description: Access to /pearls help menu
+    default: true
+
+  conquestpearls.user.*:
+    description: Grants all user pearl command access
+    default: true
+    children:
+      conquestpearls.user.basecommand: true
+      conquestpearls.user.help: true
+
+  conquestpearls.admin:
+    description: Base permission for admin features
+    default: op
+
+  conquestpearls.admin.reload:
+    description: Reload plugin config files
+    default: op
+
+  conquestpearls.admin.give:
+    description: Give a player a pearl manually
+    default: op
+
+
+  conquestpearls.admin.*:
+    description: Grants access to all admin commands
+    default: op
+    children:
+      conquestpearls.admin: true
+      conquestpearls.admin.reload: true
+      conquestpearls.admin.give: true

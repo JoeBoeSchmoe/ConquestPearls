@@ -1,0 +1,85 @@
+# =========================================================
+# 💬 ConquestPearls - userMessages.yml
+# Player-facing messages for pearl mechanics and general feedback.
+# Fully MiniMessage-compatible (hover, click, sounds, particles, effects).
+# =========================================================
+
+messages:
+
+  # ⛔ NOT A PLAYER
+  not-player:
+    text: ["<red>This command can only be used in-game."]
+    hover: "<gray>Console and command blocks are not allowed."
+    click: ""
+    clickType: "NONE"
+    components: []
+    prefix: true
+    sound: { type: BLOCK_NOTE_BLOCK_BASS, volume: 1.0, pitch: 1.0 }
+    particles: []
+    effects: []
+    bossbar: { text: "<red>Not a Player", color: "RED", overlay: "PROGRESS", time: 60, progress: 1.0 }
+    actionbar: { text: "<gray>This command must be used in-game.", duration: 60 }
+    title:
+      text: "<red><bold>Players Only</bold></red>"
+      subtitle: "<gray>This command must be used by a player."
+      timings: { fadeIn: 10, stay: 40, fadeOut: 20 }
+
+  # 🌀 UNKNOWN COMMAND
+  unknown-command:
+    text: ["<red>Unknown command. Try <yellow>/pearls help</yellow>."]
+    hover: "<gray>This command wasn’t recognized."
+    click: "/pearls help"
+    clickType: "SUGGEST_COMMAND"
+    components: []
+    prefix: true
+    sound: { type: ENTITY_VILLAGER_NO, volume: 1.0, pitch: 1.0 }
+    particles: []
+    effects: []
+    bossbar: { text: "<red>Unknown Command", color: "RED", overlay: "PROGRESS", time: 60, progress: 1.0 }
+    actionbar: { text: "<gray>Unknown command.", duration: 60 }
+    title:
+      text: "<red><bold>Unknown Command</bold></red>"
+      subtitle: "<gray>Try /pearls help"
+      timings: { fadeIn: 10, stay: 40, fadeOut: 20 }
+
+  # ⏱️ PEARL COOLDOWN
+  pearl-on-cooldown:
+    text: ["<red>You must wait before throwing another pearl!"]
+    hover: "<gray>Your pearl cooldown is active."
+    click: ""
+    clickType: "NONE"
+    components: []
+    prefix: true
+    sound: { type: BLOCK_NOTE_BLOCK_BASS, volume: 1.0, pitch: 0.9 }
+    particles: []
+    effects: []
+    bossbar: { text: "<red>Pearl Cooldown Active", color: "RED", overlay: "PROGRESS", time: 60, progress: 1.0 }
+    actionbar: { text: "<gray>Please wait before using another pearl.", duration: 60 }
+    title:
+      text: "<red><bold>Pearl Cooldown</bold></red>"
+      subtitle: "<gray>You must wait before throwing again."
+      timings: { fadeIn: 10, stay: 40, fadeOut: 20 }
+
+  # 💡 USAGE HINT
+  usage-hint:
+    text: ["<gray>Use <yellow>/pearls help</yellow> to get started."]
+    hover: "<gray>See available commands and info."
+    click: "/pearls help"
+    clickType: "SUGGEST_COMMAND"
+    components:
+      - text: "<aqua>[Open Help]</aqua>"
+        hover: "<gray>Click to view help menu"
+        click: "/pearls help"
+        clickType: "SUGGEST_COMMAND"
+    prefix: true
+    sound: { type: UI_BUTTON_CLICK, volume: 1.0, pitch: 1.0 }
+    particles: []
+    effects: []
+    bossbar: { text: "<yellow>Need Help?", color: "YELLOW", overlay: "PROGRESS", time: 60, progress: 0.5 }
+    actionbar: { text: "<gray>Try /pearls help", duration: 60 }
+    title:
+      text: "<gold><bold>Pearls Help</bold></gold>"
+      subtitle: "<gray>Try /pearls help to get started."
+      timings: { fadeIn: 10, stay: 40, fadeOut: 20 }
+
+# End of file
