@@ -1,4 +1,66 @@
+# ===================================================
+# 🏰 ConquestClans - plugin.yml
+# Metadata, command routing, and permission control.
+# Required by Paper/Bukkit for loading the plugin.
+# ===================================================
+
 name: ConquestClans
 version: '1.0'
 main: org.conquestClans.conquestclans.ConquestClans
 api-version: '1.21'
+author: Conquest Coder
+description: >
+  A modern clan management plugin with Vault & PlaceholderAPI integration
+  for Conquest servers.
+
+# Optional Dependencies
+softdepend:
+  - PlaceholderAPI
+  - Vault
+  - WorldGuard
+
+# ===================================================
+# 🧭 Commands
+# Commands will be handled in CommandManager or dedicated classes.
+# ===================================================
+commands:
+  conquestclans:
+    description: Root command for all ConquestClans features.
+    usage: /<command>
+    aliases: [clans, cclans]
+    permission: conquestclans.user.basecommand
+
+# ===================================================
+# 🔐 Permissions
+# Basic structure to expand later as mechanics grow.
+# ===================================================
+permissions:
+  conquestclans.user.basecommand:
+    description: Access to /clans and its subcommands.
+    default: true
+
+  conquestclans.user.help:
+    description: Access to /clans help menu
+    default: true
+
+  conquestclans.user.*:
+    description: Grants all user clan command access
+    default: true
+    children:
+      conquestclans.user.basecommand: true
+      conquestclans.user.help: true
+
+  conquestclans.admin:
+    description: Base permission for admin features
+    default: op
+
+  conquestclans.admin.reload:
+    description: Reload plugin config files
+    default: op
+
+  conquestclans.admin.*:
+    description: Grants access to all admin commands
+    default: op
+    children:
+      conquestclans.admin: true
+      conquestclans.admin.reload: true
