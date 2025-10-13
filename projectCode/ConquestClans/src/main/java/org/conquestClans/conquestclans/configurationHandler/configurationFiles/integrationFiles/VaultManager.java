@@ -12,7 +12,6 @@ import java.util.logging.Logger;
 /**
  * 🔌 VaultManager
  * Handles optional Vault (Economy) integration with full fallback safety.
- *
  * Behavior:
  *  - If disabled via config, integration is OFF.
  *  - If enabled but Vault plugin is missing, gracefully falls back to OFF.
@@ -40,29 +39,25 @@ public final class VaultManager {
         requestedEnabled = enabledByConfig;
 
         if (!enabledByConfig) {
-            disable("⛔ Vault integration disabled via config.");
+            disable("⛔  Vault integration disabled via config.");
             return;
         }
 
         // Check Vault plugin presence
         Plugin vault = Bukkit.getPluginManager().getPlugin("Vault");
         if (vault == null || !vault.isEnabled()) {
-            disable("⛔ Vault plugin not found or not enabled. Continuing without economy.");
+            disable("⚠️  Vault plugin not found or not enabled. Continuing without integration.");
             return;
         }
 
         // Hook economy provider
         RegisteredServiceProvider<Economy> rsp = Bukkit.getServicesManager().getRegistration(Economy.class);
         if (rsp == null) {
-            disable("⛔ No Vault Economy provider found. Continuing without economy.");
+            disable("⛔  No Vault Economy provider found. Continuing without economy.");
             return;
         }
 
         economy = rsp.getProvider();
-        if (economy == null) {
-            disable("⛔  Vault returned a null Economy provider. Continuing without economy.");
-            return;
-        }
 
         active = true;
         log.info("🔌  Vault connected. Economy provider: " + economy.getName());

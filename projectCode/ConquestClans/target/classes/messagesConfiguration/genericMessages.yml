@@ -6,6 +6,23 @@
 
 messages:
 
+  # 🚫 MISSING PERMISSION
+  no-permission:
+    text: [ "<red>You don’t have permission to do that." ]
+    hover: "<gray>This action requires additional privileges.</gray>"
+    click: ""
+    clickType: "NONE"
+    components: [ ]
+    prefix: true
+    sound: { type: ENTITY_VILLAGER_NO, volume: 1.0, pitch: 0.9 }
+    particles: [ { type: SMOKE_NORMAL, count: 4, offset: [ 0.2, 0.3, 0.2 ], speed: 0.01 } ]
+    bossbar: { text: "<red>Permission Denied", color: "RED", overlay: "PROGRESS", time: 60, progress: 1.0 }
+    actionbar: { text: "<gray>You lack permission for this action.", duration: 60 }
+    title:
+      text: "<red><bold>Access Denied</bold></red>"
+      subtitle: "<gray>You don’t have permission to use that."
+      timings: { fadeIn: 10, stay: 40, fadeOut: 20 }
+
   # ⛔ NOT A PLAYER (Console-only; filled with empty components for consistency)
   not-player:
     text: [ "<red>This command can only be used in-game." ]

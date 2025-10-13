@@ -3,6 +3,10 @@ package org.conquestClans.conquestclans.configurationHandler;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.conquestClans.conquestclans.ConquestClans;
 import org.conquestClans.conquestclans.configurationHandler.configurationFiles.ConfigFile;
+import org.conquestClans.conquestclans.configurationHandler.configurationFiles.integrationFiles.PlaceholderAPIManager;
+import org.conquestClans.conquestclans.configurationHandler.configurationFiles.integrationFiles.VaultManager;
+import org.conquestClans.conquestclans.configurationHandler.configurationFiles.integrationFiles.WorldGuardManager;
+import org.conquestClans.conquestclans.configurationHandler.configurationFiles.messageFiles.AdminMessagesFile;
 import org.conquestClans.conquestclans.configurationHandler.configurationFiles.messageFiles.GenericMessagesFile;
 import org.conquestClans.conquestclans.configurationHandler.configurationFiles.messageFiles.UserMessagesFile;
 
@@ -43,6 +47,7 @@ public class ConfigurationManager {
             // 🔌 Integrations
             setupVault();
             setupPlaceholderAPI();
+            setupWorldGuard();
 
             log.info("✅  Configuration loading complete.");
         } catch (Exception e) {
@@ -112,6 +117,6 @@ public class ConfigurationManager {
     }
 
     public FileConfiguration getConfig() {
-        return config;
+        return mainConfig;
     }
 }

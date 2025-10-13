@@ -60,4 +60,25 @@ messages:
         subtitle: "<gray>View admin tools and commands."
         timings: { fadeIn: 10, stay: 40, fadeOut: 20 }
 
+    # 🔄 ADMIN RELOAD SUCCESS
+    reload-success:
+      text:
+        - "<green>✅ ConquestClans reloaded successfully!</green>"
+      hover: "<gray>Click to view current configuration files.</gray>"
+      click: "/clans admin help"
+      clickType: "SUGGEST_COMMAND"
+      components:
+        - text: "<aqua>[View Admin Commands]</aqua>"
+          hover: "<gray>Return to admin command list</gray>"
+          click: "/clans admin help"
+          clickType: "SUGGEST_COMMAND"
+      prefix: true
+      sound: { type: ENTITY_PLAYER_LEVELUP, volume: 1.0, pitch: 1.4 }
+      particles: [ { type: FIREWORKS_SPARK, count: 8, offset: [0.3, 0.5, 0.3], speed: 0.03 } ]
+      bossbar: { text: "<green>ConquestClans Reloaded", color: "GREEN", overlay: "PROGRESS", time: 80, progress: 1.0 }
+      actionbar: { text: "<yellow>Reload complete — configurations reloaded!", duration: 60 }
+      title:
+        text: "<gold><bold>✅ Reload Complete</bold></gold>"
+        subtitle: "<gray>All configs refreshed successfully."
+        timings: { fadeIn: 10, stay: 40, fadeOut: 20 }
 # End Of Config :D

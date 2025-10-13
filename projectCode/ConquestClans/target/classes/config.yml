@@ -34,7 +34,7 @@ integrations:
   placeholders:
     use-placeholderapi: true     # Allow PlaceholderAPI placeholders if installed
   worldguard:
-    enable-hook: false           # Reserved for region checks or flags later
+    enable-hook: true            # Reserved for region checks or flags later
 
 # ===================================================
 # 🧭 Command Aliases

@@ -8,24 +8,24 @@ import java.io.File;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.util.Collections;
 import java.util.List;
 import java.util.logging.Logger;
 
 /**
  * 💬 UserMessagesFile
- * Static loader/holder for userMessages.yml
- * - Copies defaults from resources/messagesConfiguration/userMessages.yml
- * - Saves/loads at /plugins/ConquestClans/userMessages.yml
+ * - JAR resource at: resources/messagesConfiguration/userMessages.yml
+ * - Disk path at: <dataFolder>/messagesConfiguration/userMessages.yml
  */
 public final class UserMessagesFile {
 
     private static final ConquestClans plugin = ConquestClans.getInstance();
     private static final Logger log = plugin.getLogger();
 
-    // Single source-of-truth path for the JAR resource
+    // JAR resource path (inside your src/main/resources)
     private static final String RESOURCE_PATH = "messagesConfiguration/userMessages.yml";
+    // Disk-relative path (under the plugin's data folder)
+    private static final String DATA_RELATIVE_PATH = "messagesConfiguration/userMessages.yml";
 
     private static YamlConfiguration yaml;
     private static File file;
@@ -34,30 +34,32 @@ public final class UserMessagesFile {
 
     public static void load() {
         try {
-            File dataFolder = plugin.getDataFolder();
-            if (!dataFolder.exists() && !dataFolder.mkdirs()) {
-                log.warning("⚠️ Failed to create plugin data folder: " + dataFolder.getAbsolutePath());
+            // Correct location under the data folder
+            file = new File(plugin.getDataFolder(), DATA_RELATIVE_PATH);
+
+            // Ensure parent folder exists
+            File parent = file.getParentFile();
+            if (parent != null && !parent.exists() && !parent.mkdirs()) {
+                log.warning("⚠️  Failed to create directory: " + parent.getAbsolutePath());
             }
 
-            file = new File(dataFolder, "userMessages.yml");
-
+            // If missing on disk, copy the default from the JAR (creates parents automatically)
             if (!file.exists()) {
-                try (InputStream in = plugin.getResource(RESOURCE_PATH)) {
-                    if (in != null) {
-                        Files.copy(in, file.toPath());
-                        log.info("📄 Created default userMessages.yml");
-                    } else {
-                        log.warning("⚠️ Missing embedded resource: " + RESOURCE_PATH);
-                        if (file.createNewFile()) {
-                            log.warning("ℹ️ Created empty userMessages.yml (no defaults found).");
-                        }
+                if (plugin.getResource(RESOURCE_PATH) != null) {
+                    plugin.saveResource(RESOURCE_PATH, false);
+                    log.info("📄  Created default " + DATA_RELATIVE_PATH);
+                } else {
+                    // No embedded default -> create empty
+                    if (file.createNewFile()) {
+                        log.warning("ℹ️  Created empty " + DATA_RELATIVE_PATH + " (no defaults found in JAR).");
                     }
                 }
             }
 
+            // Load from disk
             yaml = YamlConfiguration.loadConfiguration(file);
 
-            // Wire defaults from JAR (if present)
+            // Wire defaults from the JAR so get*() falls back when keys are missing
             try (InputStream defStream = plugin.getResource(RESOURCE_PATH)) {
                 if (defStream != null) {
                     YamlConfiguration def = YamlConfiguration.loadConfiguration(
@@ -67,9 +69,9 @@ public final class UserMessagesFile {
                 }
             }
 
-            log.info("✅ Loaded userMessages.yml successfully.");
+            log.info("✅  Loaded " + DATA_RELATIVE_PATH + " successfully.");
         } catch (Exception e) {
-            log.severe("❌ Failed to load userMessages.yml: " + e.getMessage());
+            log.severe("❌  Failed to load " + DATA_RELATIVE_PATH + ": " + e.getMessage());
         }
     }
 
@@ -84,16 +86,16 @@ public final class UserMessagesFile {
                 yaml.options().copyDefaults(true);
             }
         } catch (Exception ignored) {}
-        log.info("🔁 Reloaded userMessages.yml.");
+        log.info("🔁  Reloaded " + DATA_RELATIVE_PATH + ".");
     }
 
     public static void save() {
         if (yaml == null || file == null) return;
         try {
             yaml.save(file);
-            log.info("💾 Saved userMessages.yml.");
+            log.info("💾  Saved " + DATA_RELATIVE_PATH + ".");
         } catch (Exception e) {
-            log.severe("❌ Failed to save userMessages.yml: " + e.getMessage());
+            log.severe("❌  Failed to save " + DATA_RELATIVE_PATH + ": " + e.getMessage());
         }
     }
 
