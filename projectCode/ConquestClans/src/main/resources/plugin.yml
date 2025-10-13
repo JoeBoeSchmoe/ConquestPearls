@@ -1,0 +1,4 @@
+name: ConquestClans
+version: '1.0'
+main: org.conquestClans.conquestclans.ConquestClans
+api-version: '1.21'
